@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Management · Task Tracker</title>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+<div class="app">
+  <h1>
+    📋 Daily Task Flow
+    <small>project management · employee records</small>
+  </h1>
+
+  <!-- summary stats -->
+  <div class="summary-stats" id="statsContainer">
+    <div class="stat-item">📌 Total tasks: <strong id="totalTasks">0</strong></div>
+    <div class="stat-item">✅ Done: <strong id="doneTasks">0</strong></div>
+    <div class="stat-item">⏳ Pending: <strong id="pendingTasks">0</strong></div>
+  </div>
+
+  <!-- grid: form + table -->
+  <div class="grid">
+    <!-- left: add task -->
+    <div class="card">
+      <div class="card-title">
+        ➕ Add task
+        <span>new</span>
+      </div>
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskTitle">Task title</label>
+          <input type="text" id="taskTitle" placeholder="e.g. Design homepage" required>
+        </div>
+        <div class="form-group">
+          <label for="employeeName">Employee</label>
+          <input type="text" id="employeeName" placeholder="e.g. Priya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label for="taskStatus">Status</label>
+          <select id="taskStatus">
+            <option value="pending">⏳ Pending</option>
+            <option value="done">✅ Done</option>
+          </select>
+        </div>
+        <div class="flex-row">
+          <button type="submit" class="btn btn-primary">➕ Add task</button>
+          <button type="reset" class="btn btn-outline">Clear</button>
+        </div>
+      </form>
+      <div style="margin-top: 1.2rem; border-top: 1px dashed #d3dfec; padding-top: 1.2rem;">
+        <div style="font-size: 0.85rem; color: #305b7a;">💡 Tasks are stored in your browser (localStorage)</div>
+      </div>
+    </div>
+
+    <!-- right: task list & records -->
+    <div class="card">
+      <div class="card-title">
+        📋 Task records
+        <span id="taskCountBadge">0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Employee</th>
+              <th>Status</th>
+              <th style="min-width: 110px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody">
+            <tr><td colspan="4" class="empty-msg">No tasks yet. Add one!</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer-actions">
+        <button class="btn btn-danger btn-sm" id="clearAllBtn" style="padding: 0.4rem 1.2rem;">🗑 Clear all</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="project.js"></script>
+</body>
+</html>
